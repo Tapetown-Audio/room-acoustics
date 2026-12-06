@@ -1,0 +1,54 @@
+{
+  "name": "@tapetown-audio/room-acoustics",
+  "version": "1.0.0",
+  "description": "Zero-dependency rectangular room mode, SBIR boundary-null, 3D first-reflection mirror-point, and Miki (1990) porous absorber acoustics engine by Tapetown Studio.",
+  "author": {
+    "name": "Tapetown Studio (Rasmus Bredvig & Gustav Scheel)",
+    "url": "https://www.tapetownstudio.com/"
+  },
+  "contributors": [
+    {
+      "name": "Rasmus Bredvig",
+      "url": "https://www.tapetownstudio.com/rasmus-bredvig"
+    },
+    {
+      "name": "Gustav Scheel",
+      "url": "https://www.tapetownstudio.com/gustav-scheel"
+    }
+  ],
+  "homepage": "https://acoustics.tapetownstudio.com/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Tapetown-Audio/room-acoustics.git",
+    "directory": "packages/core"
+  },
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js"
+    }
+  },
+  "files": [
+    "src/"
+  ],
+  "scripts": {
+    "test": "node --test test/room-acoustics.test.js"
+  },
+  "keywords": [
+    "acoustics",
+    "room-modes",
+    "sbir",
+    "first-reflections",
+    "porous-absorber",
+    "miki-model",
+    "bonello",
+    "bolt-area",
+    "schroeder-frequency",
+    "studio-acoustics",
+    "audio-engineering"
+  ],
+  "license": "MIT"
+}

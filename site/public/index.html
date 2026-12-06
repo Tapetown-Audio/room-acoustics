@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio Room Acoustics Workbench | Tapetown Studio</title>
+<meta name="description" content="Free browser-local studio acoustics calculator for rectangular room modes, Bolt and Bonello checks, SBIR boundary nulls, 3D first-reflection mirror points, and Miki (1990) porous absorber curves.">
+<link rel="canonical" href="https://acoustics.tapetownstudio.com/">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tapetown Studio">
+<meta property="og:title" content="Studio Room Acoustics Workbench">
+<meta property="og:description" content="Calculate room modes, SBIR nulls, first-reflection mirror points, and mineral-wool absorber curves locally in your browser. Zero uploads, MIT open source.">
+<meta property="og:url" content="https://acoustics.tapetownstudio.com/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Studio Room Acoustics Workbench | Tapetown Studio">
+<meta name="twitter:description" content="Browser-local room modes, SBIR nulls, first-reflection panel coordinates, and Miki (1990) porous absorber curves.">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/hanken-grotesk-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.tapetownstudio.com/#organization",
+      "name": "Tapetown Studio",
+      "alternateName": ["Tapetown", "TapeTown"],
+      "url": "https://www.tapetownstudio.com/",
+      "logo": "https://static.wixstatic.com/media/e386b1_4312bd4026a142abb2116891d058d692~mv2.png",
+      "description": "Independent mixing, mastering, and live recording studio in Denmark with a mix studio in central Aarhus, a recording studio on Djursland, and The Reserve at Friland on Djursland inside Mols Bjerge National Park opening in 2027.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Aarhus",
+        "addressCountry": "DK"
+      },
+      "sameAs": [
+        "https://www.youtube.com/@Tapetown",
+        "https://www.instagram.com/_tapetown_/",
+        "https://www.facebook.com/Tapetown/",
+        "https://www.discogs.com/label/1115952-Tapetown-Studio",
+        "https://www.wikidata.org/wiki/Q141609879",
+        "https://musicbrainz.org/place/3ca874cb-f20a-45b9-a1b9-62f84a5beb29",
+        "https://github.com/Tapetown-Audio"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.tapetownstudio.com/#rasmus-bredvig",
+      "name": "Rasmus Bredvig",
+      "jobTitle": "Producer and mixing engineer",
+      "url": "https://www.tapetownstudio.com/rasmus-bredvig",
+      "sameAs": ["https://orcid.org/0009-0009-3449-3097"],
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "ORCID",
+        "value": "https://orcid.org/0009-0009-3449-3097"
+      },
+      "worksFor": { "@id": "https://www.tapetownstudio.com/#organization" }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.tapetownstudio.com/#gustav-scheel",
+      "name": "Gustav Scheel",
+      "jobTitle": "Mixing and mastering engineer",
+      "url": "https://www.tapetownstudio.com/gustav-scheel",
+      "worksFor": { "@id": "https://www.tapetownstudio.com/#organization" }
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://acoustics.tapetownstudio.com/#app",
+      "name": "Studio Room Acoustics Workbench",
+      "url": "https://acoustics.tapetownstudio.com/",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Any (Web Browser)",
+      "browserRequirements": "Requires a modern browser with SVG and ES module support",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Free browser-local workbench for calculating rectangular room modes, Bolt ratios, Bonello 1/3-octave density, Schroeder transition frequency, SBIR boundary nulls, 3D first-reflection mirror points, and Miki (1990) porous absorber curves.",
+      "featureList": [
+        "Axial, tangential, and oblique rectangular room modes up to 300 Hz",
+        "Bolt-area room proportion check and Bonello 1/3-octave modal density chart",
+        "Schroeder transition frequency calculator",
+        "Interactive floor plan and side elevation with draggable monitors and listening chair",
+        "Quarter-wave SBIR null frequencies for front wall, side walls, ceiling, floor, and rear wall",
+        "Exact 3D first-reflection mirror-point coordinates for broadband panels and ceiling cloud",
+        "Miki (1990) normal-incidence porous absorber curve with thickness, air gap, and gas flow resistivity controls",
+        "Metric and imperial unit toggle with Markdown and JSON acoustic spec-sheet export"
+      ],
+      "publisher": { "@id": "https://www.tapetownstudio.com/#organization" },
+      "author": [
+        { "@id": "https://www.tapetownstudio.com/#rasmus-bredvig" },
+        { "@id": "https://www.tapetownstudio.com/#gustav-scheel" }
+      ]
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://acoustics.tapetownstudio.com/#source",
+      "name": "@tapetown-audio/room-acoustics",
+      "codeRepository": "https://github.com/Tapetown-Audio/room-acoustics",
+      "programmingLanguage": ["JavaScript", "TypeScript"],
+      "runtimePlatform": "Node.js / Web Browser",
+      "license": "https://opensource.org/licenses/MIT",
+      "version": "1.0.0",
+      "author": [
+        { "@id": "https://www.tapetownstudio.com/#rasmus-bredvig" },
+        { "@id": "https://www.tapetownstudio.com/#gustav-scheel" }
+      ],
+      "publisher": { "@id": "https://www.tapetownstudio.com/#organization" },
+      "targetProduct": { "@id": "https://acoustics.tapetownstudio.com/#app" }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://acoustics.tapetownstudio.com/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What are room modes and why do some bass notes disappear?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Room modes are standing waves where sound bounces back and forth between parallel walls, floor, and ceiling and reinforces or cancels itself at specific low frequencies. Where two waves arrive in phase, a bass note booms; where they arrive out of phase, that note drops away at the listening chair."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is SBIR and how do I reduce front-wall cancellation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Speaker-Boundary Interference Response (SBIR) happens when low-frequency sound radiating around a monitor reflects off a nearby wall and combines out of phase with the direct sound at f = c / (4 * d). Placing monitors closer to the front wall pushes the cancellation higher in frequency, where a 100 mm mineral-wool panel with an air gap can actually absorb it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does an air gap behind a mineral-wool panel increase bass absorption?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Porous absorbers convert air-particle velocity into heat. Right against a rigid wall, air velocity is zero and pressure is maximum, so material touching the wall does little work on long wavelengths. Spacing a 100 mm panel 100 mm off the wall puts the fibers closer to the quarter-wavelength velocity peak, roughly doubling absorption around 125 Hz."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does thin 25 mm acoustic foam make a small room sound muddy or boxy?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "At 25 mm thickness mounted flat to a wall, open-cell foam absorbs high treble above 2,000 Hz while absorbing less than 6% of energy at 250 Hz and below. Killing high-frequency reflections while leaving bass and low-mids untouched exaggerates room mud and boominess."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How accurate are rectangular room mode calculators in real bedrooms and studios?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Rectangular rigid-wall math gives a reliable planning baseline for locating problem frequency zones and mirror points, yet real drywall walls, windows, doors, and sloped ceilings flex and leak sub-bass. Always check final speaker placement and bass traps with a calibrated measurement microphone in REW."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does this acoustics calculator send my room dimensions to a server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Every modal, SBIR, reflection, and porous absorber calculation runs locally inside your browser with zero uploads, zero accounts, and zero tracking scripts."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">skip to the content</a>
+<div class="page">
+<div class="wrap">
+
+<header class="site-head">
+  <div>
+    <a class="site-name" href="/">Studio Room Acoustics</a>
+    <div class="tagline">browser-local room modes, SBIR, first reflections &amp; porous absorbers</div>
+  </div>
+  <nav class="site-nav" aria-label="Main">
+    <a href="#workbench">workbench</a>
+    <a href="#modes">modes</a>
+    <a href="#absorbers">absorbers</a>
+    <a href="#guide">guide</a>
+    <a href="#faq">faq</a>
+  </nav>
+</header>
+
+<main id="content">
+
+<!-- 1. ROOM DIMENSIONS & SUMMARY -->
+<section class="block lead" id="workbench" aria-labelledby="tool-heading">
+  <h1 class="intro" id="tool-heading">Map room modes, speaker boundary nulls, first-reflection panels, and absorber depth.</h1>
+  <p class="sub-intro">Enter your room dimensions, drag the monitors and chair in the room plan, and check how mineral-wool thickness and air gaps handle your actual SBIR nulls. Runs 100% locally in your browser.</p>
+
+  <div class="controls-row" role="group" aria-label="Unit system and room presets">
+    <span class="controls-label">units</span>
+    <button type="button" class="mode-btn" id="unit-metric" data-unit="metric" aria-pressed="true">Metric (m / cm / mm)</button>
+    <button type="button" class="mode-btn" id="unit-imperial" data-unit="imperial" aria-pressed="false">Imperial (ft / in)</button>
+    <span class="controls-label" style="margin-left:8px">presets</span>
+    <button type="button" class="btn preset-room-btn" data-l="5.0" data-w="4.0" data-h="2.7">Control room</button>
+    <button type="button" class="btn preset-room-btn" data-l="3.8" data-w="3.2" data-h="2.5">Small bedroom</button>
+    <button type="button" class="btn preset-room-btn" data-l="3.6" data-w="3.6" data-h="2.6">Square room</button>
+    <button type="button" class="btn preset-room-btn" data-l="7.2" data-w="5.4" data-h="3.4">Large room</button>
+  </div>
+
+  <div class="input-grid">
+    <div class="field">
+      <label for="room-length">Length (front to back) <span class="field-val" id="val-length">5.00 m</span></label>
+      <input type="number" class="text-input" id="room-length" step="0.05" min="1.5" max="25" value="5.00">
+    </div>
+    <div class="field">
+      <label for="room-width">Width (left to right) <span class="field-val" id="val-width">4.00 m</span></label>
+      <input type="number" class="text-input" id="room-width" step="0.05" min="1.5" max="25" value="4.00">
+    </div>
+    <div class="field">
+      <label for="room-height">Height (floor to ceiling) <span class="field-val" id="val-height">2.70 m</span></label>
+      <input type="number" class="text-input" id="room-height" step="0.05" min="1.8" max="10" value="2.70">
+    </div>
+    <div class="field">
+      <label for="room-temp">Air temp <span class="field-val" id="val-temp">20 C / 343.4 m/s</span></label>
+      <input type="range" id="room-temp" min="10" max="30" step="1" value="20">
+    </div>
+    <div class="field">
+      <label for="room-rt60">Est. RT60 <span class="field-val" id="val-rt60">0.35 s</span></label>
+      <input type="range" id="room-rt60" min="0.15" max="1.20" step="0.05" value="0.35">
+    </div>
+  </div>
+
+  <div class="stat-grid" id="summary-stats">
+    <div class="stat-card" id="card-bolt">
+      <div class="stat-label">Bolt room ratio</div>
+      <div class="stat-main">
+        <span class="stat-value" id="stat-bolt-ratio">1 : 1.48 : 1.85</span>
+        <span class="badge" id="badge-bolt">INSIDE</span>
+      </div>
+      <div class="stat-sub" id="stat-bolt-note"></div>
+    </div>
+    <div class="stat-card" id="card-bonello">
+      <div class="stat-label">Bonello (to 200 Hz)</div>
+      <div class="stat-main">
+        <span class="stat-value" id="stat-bonello-val">Monotonic</span>
+        <span class="badge" id="badge-bonello">PASS</span>
+      </div>
+      <div class="stat-sub" id="stat-bonello-note"></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Schroeder transition</div>
+      <div class="stat-main">
+        <span class="stat-value" id="stat-schroeder">161 Hz</span>
+      </div>
+      <div class="stat-sub" id="stat-schroeder-note"></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Lowest axial mode</div>
+      <div class="stat-main">
+        <span class="stat-value" id="stat-lowest">34.3 Hz</span>
+      </div>
+      <div class="stat-sub" id="stat-lowest-note"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. INTERACTIVE FLOOR PLAN & SIDE ELEVATION + SBIR -->
+<section class="block" id="room-plan" aria-labelledby="plan-heading">
+  <h2 class="label-h">01 / geometry &amp; first reflections</h2>
+  <h3 class="section-h" id="plan-heading">Interactive floor plan, side elevation, and SBIR nulls</h3>
+  <p class="small muted" style="margin-bottom:14px">Drag the Left monitor (L), Right monitor (R), or Listening chair (MLP) inside either diagram. Mirror-point panel markers and quarter-wave SBIR null frequencies update live.</p>
+
+  <div class="controls-row">
+    <label class="check-label"><input type="checkbox" id="lock-symmetry" checked> Lock L/R monitor symmetry</label>
+    <label class="check-label"><input type="checkbox" id="show-cross-rays"> Show cross-wall rays</label>
+    <button type="button" class="btn" id="reset-38-btn">Reset to 38% triangle</button>
+    <span class="small muted" id="stereo-readout" style="margin-left:auto"></span>
+  </div>
+
+  <div class="plan-grid">
+    <div class="svg-panel">
+      <div class="svg-panel-head">
+        <span class="svg-panel-title">Floor plan (front wall at top)</span>
+        <span class="svg-panel-hint">Drag L, R, or MLP</span>
+      </div>
+      <svg id="floor-plan-svg" class="svg-canvas" viewBox="0 0 460 400" role="img" aria-label="Interactive floor plan showing monitors, listener, first reflection rays, and wall panel markers"></svg>
+    </div>
+
+    <div class="svg-panel">
+      <div class="svg-panel-head">
+        <span class="svg-panel-title">Side elevation (front wall at left)</span>
+        <span class="svg-panel-hint">Drag monitor or ear height</span>
+      </div>
+      <svg id="side-elev-svg" class="svg-canvas" viewBox="0 0 420 400" role="img" aria-label="Interactive side elevation showing monitor height, ear height, ceiling cloud, floor bounce, and rear wall panel"></svg>
+    </div>
+  </div>
+
+  <div class="legend-row">
+    <span class="legend-item"><span class="swatch"></span> Direct path</span>
+    <span class="legend-item"><span class="swatch dashed"></span> First-reflection ray</span>
+    <span class="legend-item"><span class="swatch panel-mark"></span> Broadband panel target</span>
+    <span class="legend-item"><span class="swatch dotted"></span> 38% length reference</span>
+  </div>
+
+  <div class="coord-grid" id="panel-coords-grid"></div>
+
+  <div class="table-wrap" style="margin-top:16px">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Boundary (SBIR)</th>
+          <th>Distance</th>
+          <th>1st Null (c/4d)</th>
+          <th>1st Peak (c/2d)</th>
+          <th>2nd Null (3c/4d)</th>
+          <th>Assessment</th>
+        </tr>
+      </thead>
+      <tbody id="sbir-tbody"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 3. MODAL DISTRIBUTION & BONELLO CHART -->
+<section class="block" id="modes" aria-labelledby="modes-heading">
+  <h2 class="label-h">02 / standing waves</h2>
+  <h3 class="section-h" id="modes-heading">Room modes up to 300 Hz &amp; Bonello 1/3-octave density</h3>
+  <p class="small muted" style="margin-bottom:12px">Axial modes bounce between one pair of opposite walls and carry the strongest energy. Below the Schroeder frequency, individual modes shape how even or lumpy your bass feels.</p>
+
+  <div class="chart-grid">
+    <div class="svg-panel">
+      <div class="svg-panel-head">
+        <span class="svg-panel-title">Mode spectrum (20 to 300 Hz)</span>
+        <span class="svg-panel-hint" id="mode-hover-readout">Hover or tap a stem</span>
+      </div>
+      <svg id="mode-spectrum-svg" class="svg-canvas" viewBox="0 0 540 240" role="img" aria-label="Room mode spectrum showing axial, tangential, and oblique modes up to 300 Hz"></svg>
+      <div class="legend-row">
+        <span class="legend-item"><span class="swatch axial"></span> Axial (strongest)</span>
+        <span class="legend-item"><span class="swatch tangential"></span> Tangential (-3 dB)</span>
+        <span class="legend-item"><span class="swatch oblique"></span> Oblique (-6 dB)</span>
+        <span class="legend-item"><span class="swatch dotted"></span> Schroeder f_s</span>
+      </div>
+    </div>
+
+    <div class="svg-panel">
+      <div class="svg-panel-head">
+        <span class="svg-panel-title">Bonello 1/3-octave count</span>
+        <span class="svg-panel-hint">20 to 200 Hz</span>
+      </div>
+      <svg id="bonello-svg" class="svg-canvas" viewBox="0 0 340 240" role="img" aria-label="Bonello 1/3-octave mode count bar chart from 20 to 200 Hz"></svg>
+      <div class="legend-row">
+        <span class="legend-item"><span class="swatch panel-mark" style="background:var(--text)"></span> Monotonic band</span>
+        <span class="legend-item"><span class="swatch panel-mark" style="background:var(--fail)"></span> Count drop</span>
+        <span class="legend-item"><span class="swatch panel-mark" style="background:var(--warn)"></span> Sparse double mode</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="issues-list" id="mode-warnings"></div>
+
+  <details class="modes-drawer">
+    <summary>Inspect full mode table (<span id="modes-count-label">0</span> modes up to 300 Hz)</summary>
+    <div class="drawer-body">
+      <div class="controls-row" role="group" aria-label="Filter room modes">
+        <span class="controls-label">show</span>
+        <button type="button" class="filter-btn" data-mode-filter="axial" aria-pressed="true">Axial only</button>
+        <button type="button" class="filter-btn" data-mode-filter="ax-tan" aria-pressed="false">Axial + Tangential</button>
+        <button type="button" class="filter-btn" data-mode-filter="all" aria-pressed="false">All modes</button>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Frequency</th>
+              <th>Mode (nx, ny, nz)</th>
+              <th>Type</th>
+              <th>Axis</th>
+            </tr>
+          </thead>
+          <tbody id="modes-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </details>
+</section>
+
+<!-- 4. POROUS ABSORBER CURVE (MIKI 1990) -->
+<section class="block" id="absorbers" aria-labelledby="absorber-heading">
+  <h2 class="label-h">03 / porous absorption (Miki 1990)</h2>
+  <h3 class="section-h" id="absorber-heading">Panel thickness, air gap, and gas flow resistivity</h3>
+  <p class="small muted" style="margin-bottom:14px">Model normal-incidence absorption from 40 Hz to 4,000 Hz for mineral wool or rigid fiberglass, plotted right next to your room's front-wall SBIR null and thin 25 mm foam.</p>
+
+  <div class="controls-row" role="group" aria-label="Porous material presets">
+    <span class="controls-label">material</span>
+    <button type="button" class="btn abs-preset-btn" data-sigma="5000" data-thick="200" data-gap="100">Fluffy wool (5k)</button>
+    <button type="button" class="btn abs-preset-btn" data-sigma="10000" data-thick="100" data-gap="100">Rockwool Flexi (10k)</button>
+    <button type="button" class="btn abs-preset-btn" data-sigma="16000" data-thick="100" data-gap="100">Rockwool RW3 (16k)</button>
+    <button type="button" class="btn abs-preset-btn" data-sigma="26000" data-thick="100" data-gap="50">Rigid 703 (26k)</button>
+    <button type="button" class="btn abs-preset-btn" data-sigma="40000" data-thick="50" data-gap="50">Dense 705 (40k)</button>
+  </div>
+
+  <div class="absorber-controls">
+    <div class="field">
+      <label for="abs-thickness">Panel thickness <span class="field-val" id="val-thickness">100 mm</span></label>
+      <input type="range" id="abs-thickness" min="25" max="400" step="5" value="100">
+    </div>
+    <div class="field">
+      <label for="abs-airgap">Air gap behind panel <span class="field-val" id="val-airgap">100 mm</span></label>
+      <input type="range" id="abs-airgap" min="0" max="300" step="10" value="100">
+    </div>
+    <div class="field">
+      <label for="abs-sigma">Flow resistivity <span class="field-val" id="val-sigma">12,000 Pa*s/m2</span></label>
+      <input type="range" id="abs-sigma" min="3000" max="50000" step="1000" value="12000">
+    </div>
+  </div>
+
+  <div class="svg-panel">
+    <div class="svg-panel-head">
+      <span class="svg-panel-title">Normal-incidence absorption coefficient alpha(f), 40 to 4,000 Hz</span>
+      <span class="svg-panel-hint" id="abs-summary-hint"></span>
+    </div>
+    <svg id="absorber-svg" class="svg-canvas" viewBox="0 0 860 280" role="img" aria-label="Miki 1990 porous absorber curve comparing panel with air gap, flat-mounted panel, and 25 mm thin foam"></svg>
+    <div class="legend-row">
+      <span class="legend-item"><span class="swatch"></span> Your panel + air gap</span>
+      <span class="legend-item"><span class="swatch dashed"></span> Same panel, 0 mm gap</span>
+      <span class="legend-item"><span class="swatch dotted"></span> 25 mm foam (0 mm gap)</span>
+      <span class="legend-item"><span class="swatch panel-mark" style="background:var(--fail)"></span> Front-wall SBIR null</span>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Configuration</th>
+          <th>63 Hz</th>
+          <th>125 Hz</th>
+          <th>250 Hz</th>
+          <th>500 Hz</th>
+          <th>1 kHz</th>
+          <th>2 kHz</th>
+          <th>4 kHz</th>
+          <th>50% Cutoff</th>
+        </tr>
+      </thead>
+      <tbody id="absorber-tbody"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 5. EXPORT SPEC SHEET & CAVEATS -->
+<section class="block" aria-labelledby="export-heading">
+  <h2 class="label-h" id="export-heading">04 / export &amp; real-world limits</h2>
+
+  <div class="export-bar">
+    <div>
+      <strong style="color:var(--bright)">Room acoustics spec sheet</strong>
+      <div class="small muted">Copy or save a plain-text Markdown report or structured <code>.room.json</code> snapshot for your build notes.</div>
+    </div>
+    <div class="export-actions">
+      <button type="button" class="btn btn-primary" id="copy-md-btn">Copy Markdown report</button>
+      <button type="button" class="btn" id="download-md-btn">Download .md</button>
+      <button type="button" class="btn" id="download-json-btn">Download .room.json</button>
+    </div>
+  </div>
+
+  <div class="caveat-box" style="margin-top:16px">
+    <div class="label-h" style="margin-bottom:6px">Physical caveats (read before buying lumber or mineral wool)</div>
+    <ul class="dash small">
+      <li><strong>Rigid rectangular wall assumption:</strong> Modal math assumes rigid concrete or masonry walls. Timber-frame drywall, windows, doors, and suspended ceilings flex at low frequencies, shifting actual peaks and letting some sub-bass escape.</li>
+      <li><strong>Sloped ceilings and open alcoves:</strong> Non-rectangular rooms change standing-wave patterns compared to a rectangular baseline.</li>
+      <li><strong>Monitor depth and desk bounce:</strong> SBIR nulls treat each speaker as a point source. Cabinet depth, rear bass ports, and reflections off your studio desk alter real in-room dips.</li>
+      <li><strong>Verify with a mic:</strong> Use this workbench to choose starting speaker coordinates, panel positions, and insulation depth, then verify the real room response with a calibrated measurement microphone in REW.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 6. PLAIN-LANGUAGE GUIDE -->
+<section class="block prose" id="guide">
+  <h2 class="label-h">plain-language guide</h2>
+  <h2>How small rooms mess with your mixes (and what actually fixes them)</h2>
+
+  <h3>1. Room modes: why one bass note shakes the desk and the next one vanishes</h3>
+  <p>Low frequencies have long wavelengths. A 68 Hz note is 5 meters long. When sound travels between two opposite walls spaced 5 meters apart, it bounces back on itself and forms a standing wave. Depending on where your chair sits, some notes double in level while others cancel out completely. If you sit dead center in the room (50% of the length), you sit right in the deepest cancellation dip for the fundamental front-to-back mode. Starting around 38% of the room length avoids both the center null and the rear-wall buildup.</p>
+
+  <h3>2. SBIR: why pulling speakers out into the room can hurt your bass</h3>
+  <p>Bass wraps around your speaker cabinet in all directions. Sound radiating off the back of the monitor hits the front wall, reflects back toward you, and cancels the direct wave wherever the wall distance equals one quarter of a wavelength (<code>f = c / 4d</code>). Put a monitor 1.0 meter off the front wall and you carve a deep hole around 86 Hz, right where kick drums and bass guitars live, and too low for normal wall panels to catch. Pulling monitors closer to the front wall (for example 25 to 50 cm) pushes that null up into the 170 to 340 Hz range, where a 100 mm mineral-wool panel with an air gap absorbs the reflection before it cancels.</p>
+
+  <h3>3. First reflections: the five-minute mirror trick</h3>
+  <p>Above a few hundred hertz, sound reflects off side walls, the ceiling, and the rear wall like light off a mirror. Reflections arriving within 5 to 15 milliseconds blur stereo imaging and create comb filtering in the midrange. The green markers in the floor plan and side elevation above compute the exact law-of-reflection coordinates for your monitors and chair. To double-check in the physical room, sit in your chair while a friend slides a small mirror along each side wall; wherever you see either monitor's tweeter in the mirror, hang a broadband panel centered on that spot.</p>
+
+  <h3>4. Porous absorbers: why thickness and air gaps beat thin foam every time</h3>
+  <p>Mineral wool and rigid fiberglass slow down moving air particles through friction. Right against a solid wall, air pressure is highest, yet air particle velocity drops to zero. Thin 25 mm foam glued straight to drywall only sees air movement at short high-frequency wavelengths above 1,500 Hz, leaving low-mids and bass ringing untouched while making the room sound dull and boxy. Moving a 100 mm Rockwool panel 100 mm away from the wall places the wool closer to the velocity peak of longer wavelengths, roughly doubling absorption at 125 Hz without buying extra insulation. For deep bass traps (200 mm or thicker), lighter fluffy wool around 5,000 Pa*s/m2 works better than ultra-dense boards because low frequencies can actually enter the material instead of bouncing off the face.</p>
+</section>
+
+<!-- 7. FAQ -->
+<section class="block prose" id="faq">
+  <h2 class="label-h">questions</h2>
+  <h2>Frequently asked questions</h2>
+  <div class="faq-list">
+    <div class="faq-item">
+      <h3 class="faq-q">Should I use the Bolt ratio or the Bonello criterion?</h3>
+      <p class="faq-a">Check both. Bolt's area tests simple height-width-length ratios to avoid stacked axial fundamentals. Bonello counts how many modes fall in each 1/3-octave band up to 200 Hz so bass density grows smoothly without sudden empty gaps or stacked double modes. Small rooms often sit slightly outside Bolt's area and still perform cleanly once treated and measured.</p>
+    </div>
+    <div class="faq-item">
+      <h3 class="faq-q">What does the Schroeder frequency tell me?</h3>
+      <p class="faq-a">The Schroeder frequency marks the handoff between standing-wave room modes below and specular reflections above. Below that number, placement and deep bass trapping matter most; above roughly four times that number, mirror-point first-reflection panels and diffusion govern clarity and stereo imaging.</p>
+    </div>
+    <div class="faq-item">
+      <h3 class="faq-q">What gas flow resistivity do Rockwool and Owens Corning 703 have?</h3>
+      <p class="faq-a">Light loft fiberglass or loose mineral wool sits around 5,000 Pa*s/m2 (good for 200 to 400 mm corner traps). Rockwool Flexibatts and Safe'n'Sound sit near 10,000 Pa*s/m2, Rockwool RW3 (60 kg/m3) around 14,000 to 16,000 Pa*s/m2, rigid fiberglass 703 near 25,000 to 30,000 Pa*s/m2, and dense 705 near 40,000 Pa*s/m2.</p>
+    </div>
+    <div class="faq-item">
+      <h3 class="faq-q">Is the calculation engine open source?</h3>
+      <p class="faq-a">Yes. The zero-dependency JavaScript/TypeScript engine <code>@tapetown-audio/room-acoustics</code> is MIT licensed and available on GitHub at <a href="https://github.com/Tapetown-Audio/room-acoustics">github.com/Tapetown-Audio/room-acoustics</a>.</p>
+    </div>
+    <div class="faq-item">
+      <h3 class="faq-q">Does this site collect room data or use tracking scripts?</h3>
+      <p class="faq-a">No. Everything computes locally inside your browser tab with zero server requests, zero accounts, and zero analytics or tracking cookies.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="foot-links">
+    <a href="https://www.tapetownstudio.com/">Tapetown Studio</a>
+    <a href="https://thereserve.dk/">The Reserve (2027)</a>
+    <a href="https://www.tapetownstudio.com/online-mixing">Online mixing</a>
+    <a href="https://www.tapetownstudio.com/online-mastering">Online mastering</a>
+    <a href="https://prep.tapetownstudio.com/">Pre-Flight Checker</a>
+    <a href="https://sessions.tapetownstudio.com/">Sessions</a>
+    <a href="https://indielabels.tapetownstudio.com/">Indie Labels</a>
+    <a href="https://github.com/Tapetown-Audio/room-acoustics">GitHub (MIT)</a>
+  </div>
+  <p>Built by <a href="https://www.tapetownstudio.com/">Tapetown Studio</a> (Rasmus Bredvig, producer and mixing engineer, and Gustav Scheel, mixing and mastering engineer): mix studio in central Aarhus (open and operating), recording studio on Djursland, and building <a href="https://thereserve.dk/">The Reserve</a> at Friland on Djursland inside Mols Bjerge National Park (about 30 minutes from Aarhus, under 10 minutes from Aarhus Airport), opening in 2027.</p>
+</footer>
+
+</div>
+</div>
+</body>
+</html>
