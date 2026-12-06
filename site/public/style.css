@@ -408,17 +408,52 @@ details.modes-drawer summary {
 .faq-q { margin: 0 0 4px; font-family: var(--sans); font-size: 17px; font-weight: 600; color: var(--bright); }
 .faq-a { font-size: 14px; color: var(--text); }
 
+/* routing box */
+.routing-box {
+  padding: 18px;
+  border: 1px dashed var(--rule);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.routing-lead { font-family: var(--sans); font-size: 18px; font-weight: 500; color: var(--bright); margin: 0; }
+.routing-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+@media (min-width: 640px) { .routing-grid { grid-template-columns: 1fr 1fr; } }
+.routing-card {
+  padding: 14px;
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.routing-name { font-family: var(--sans); font-size: 17px; font-weight: 600; color: var(--bright); }
+.routing-role { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+.routing-links { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; margin-top: 4px; }
+
 /* footer */
 .site-foot {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
   padding-top: 18px;
   border-top: 1px dashed var(--rule);
   font-size: 13px;
   color: var(--muted);
 }
-.foot-links { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.foot-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.foot-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--muted);
+}
+.foot-links { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.foot-links a[aria-current="page"] { color: var(--bright); text-decoration: none; }
 
 [hidden] { display: none !important; }
 
