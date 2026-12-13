@@ -13,7 +13,12 @@
 <meta property="og:title" content="Studio Room Acoustics Workbench">
 <meta property="og:description" content="Calculate room modes, SBIR nulls, first-reflection mirror points, and mineral-wool absorber curves locally in your browser. Zero uploads, MIT open source.">
 <meta property="og:url" content="https://acoustics.tapetownstudio.com/">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://acoustics.tapetownstudio.com/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Room Acoustics Workbench - Tapetown Studio free browser-local open-source audio tool">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://acoustics.tapetownstudio.com/og-card.png">
 <meta name="twitter:title" content="Studio Room Acoustics Workbench | Tapetown Studio">
 <meta name="twitter:description" content="Browser-local room modes, SBIR nulls, first-reflection panel coordinates, and Miki (1990) porous absorber curves.">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
@@ -28,15 +33,31 @@
       "@type": "Organization",
       "@id": "https://www.tapetownstudio.com/#organization",
       "name": "Tapetown Studio",
-      "alternateName": ["Tapetown", "TapeTown"],
+      "alternateName": [
+        "Tapetown",
+        "TapeTown"
+      ],
       "url": "https://www.tapetownstudio.com/",
       "logo": "https://static.wixstatic.com/media/e386b1_4312bd4026a142abb2116891d058d692~mv2.png",
       "description": "Independent mixing, mastering, and live recording studio in Denmark with a mix studio in central Aarhus (open and operating), a recording studio on Djursland, and The Reserve at Friland on Djursland inside Mols Bjerge National Park (about 30 minutes from Aarhus, under 10 minutes from Aarhus Airport), opening in 2027.",
+      "foundingDate": "2011",
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Aarhus",
         "addressCountry": "DK"
       },
+      "knowsAbout": [
+        "Online mixing",
+        "Online mastering",
+        "Post-punk mixing",
+        "Shoegaze mixing",
+        "Indie rock mixing",
+        "Dream pop mixing",
+        "Slowcore mixing",
+        "Indie folk and Americana mixing",
+        "Live album recording and mixing",
+        "Analog and hybrid audio engineering"
+      ],
       "sameAs": [
         "https://www.youtube.com/@Tapetown",
         "https://www.instagram.com/_tapetown_/",
@@ -44,7 +65,7 @@
         "https://www.discogs.com/label/1115952-Tapetown-Studio",
         "https://www.wikidata.org/wiki/Q141609879",
         "https://musicbrainz.org/place/3ca874cb-f20a-45b9-a1b9-62f84a5beb29",
-        "https://github.com/tapetown-audio"
+        "https://github.com/Tapetown-Audio"
       ]
     },
     {
@@ -53,25 +74,40 @@
       "name": "Rasmus Bredvig",
       "jobTitle": "Producer and mixing engineer",
       "url": "https://www.tapetownstudio.com/rasmus-bredvig",
-      "sameAs": ["https://orcid.org/0009-0009-3449-3097"],
       "identifier": {
         "@type": "PropertyValue",
         "propertyID": "ORCID",
         "value": "0009-0009-3449-3097",
         "url": "https://orcid.org/0009-0009-3449-3097"
       },
-      "worksFor": { "@id": "https://www.tapetownstudio.com/#organization" }
+      "sameAs": [
+        "https://orcid.org/0009-0009-3449-3097",
+        "https://www.wikidata.org/wiki/Q141702727",
+        "https://musicbrainz.org/artist/8ded6c0c-beba-4ab4-bc56-4fde40b573a0",
+        "https://www.discogs.com/artist/2087233-Rasmus-Bredvig",
+        "https://soundbetter.com/profiles/747075-rasmus-bredvig"
+      ],
+      "worksFor": {
+        "@id": "https://www.tapetownstudio.com/#organization"
+      }
     },
     {
       "@type": "Person",
       "@id": "https://www.tapetownstudio.com/#gustav-scheel",
       "name": "Gustav Scheel",
+      "alternateName": "Gustav Tom Scheel",
       "jobTitle": "Mixing and mastering engineer",
       "url": "https://www.tapetownstudio.com/gustav-scheel",
       "sameAs": [
-        "https://www.gustavscheel.com/"
+        "https://www.gustavscheel.com/",
+        "https://www.wikidata.org/wiki/Q141773848",
+        "https://musicbrainz.org/artist/8d7f2815-c0e9-4a2d-8cf4-b1d2d8d2ef12",
+        "https://www.discogs.com/artist/8583138-Gustav-Tom-Scheel",
+        "https://soundbetter.com/profiles/547966-gustav-scheel"
       ],
-      "worksFor": { "@id": "https://www.tapetownstudio.com/#organization" }
+      "worksFor": {
+        "@id": "https://www.tapetownstudio.com/#organization"
+      }
     },
     {
       "@type": "WebApplication",
@@ -98,27 +134,48 @@
         "Miki (1990) normal-incidence porous absorber curve with thickness, air gap, and gas flow resistivity controls",
         "Metric and imperial unit toggle with Markdown and JSON acoustic spec-sheet export"
       ],
-      "publisher": { "@id": "https://www.tapetownstudio.com/#organization" },
+      "publisher": {
+        "@id": "https://www.tapetownstudio.com/#organization"
+      },
       "author": [
-        { "@id": "https://www.tapetownstudio.com/#rasmus-bredvig" },
-        { "@id": "https://www.tapetownstudio.com/#gustav-scheel" }
-      ]
+        {
+          "@id": "https://www.tapetownstudio.com/#rasmus-bredvig"
+        },
+        {
+          "@id": "https://www.tapetownstudio.com/#gustav-scheel"
+        }
+      ],
+      "image": "https://acoustics.tapetownstudio.com/og-card.png",
+      "isPartOf": {
+        "@id": "https://tools.tapetownstudio.com/#collection"
+      }
     },
     {
       "@type": "SoftwareSourceCode",
       "@id": "https://acoustics.tapetownstudio.com/#source",
       "name": "@tapetown-audio/room-acoustics",
       "codeRepository": "https://github.com/Tapetown-Audio/room-acoustics",
-      "programmingLanguage": ["JavaScript", "TypeScript"],
+      "programmingLanguage": [
+        "JavaScript",
+        "TypeScript"
+      ],
       "runtimePlatform": "Node.js / Web Browser",
       "license": "https://opensource.org/licenses/MIT",
       "version": "1.0.0",
       "author": [
-        { "@id": "https://www.tapetownstudio.com/#rasmus-bredvig" },
-        { "@id": "https://www.tapetownstudio.com/#gustav-scheel" }
+        {
+          "@id": "https://www.tapetownstudio.com/#rasmus-bredvig"
+        },
+        {
+          "@id": "https://www.tapetownstudio.com/#gustav-scheel"
+        }
       ],
-      "publisher": { "@id": "https://www.tapetownstudio.com/#organization" },
-      "targetProduct": { "@id": "https://acoustics.tapetownstudio.com/#app" }
+      "publisher": {
+        "@id": "https://www.tapetownstudio.com/#organization"
+      },
+      "targetProduct": {
+        "@id": "https://acoustics.tapetownstudio.com/#app"
+      }
     },
     {
       "@type": "FAQPage",
@@ -171,6 +228,97 @@
             "@type": "Answer",
             "text": "No. Every modal, SBIR, reflection, and porous absorber calculation runs locally inside your browser with zero uploads, zero accounts, and zero tracking scripts."
           }
+        }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://acoustics.tapetownstudio.com/#webpage",
+      "url": "https://acoustics.tapetownstudio.com/",
+      "name": "Studio Room Acoustics Workbench | Tapetown Studio",
+      "description": "Free browser-local workbench for calculating rectangular room modes, Bolt ratios, Bonello 1/3-octave density, Schroeder transition frequency, SBIR boundary nulls, 3D first-reflection mirror points, and Miki (1990) porous absorber curves.",
+      "inLanguage": "en",
+      "datePublished": "2026-12-06",
+      "dateModified": "2026-12-13",
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "@id": "https://tools.tapetownstudio.com/#collection",
+        "name": "Tapetown Audio Free Open-Source Tools",
+        "url": "https://tools.tapetownstudio.com/"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://acoustics.tapetownstudio.com/og-card.png",
+        "width": 1200,
+        "height": 630
+      },
+      "mainEntity": {
+        "@id": "https://acoustics.tapetownstudio.com/#app"
+      },
+      "publisher": {
+        "@id": "https://www.tapetownstudio.com/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://acoustics.tapetownstudio.com/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Tapetown Studio",
+          "item": "https://www.tapetownstudio.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Free Audio Tools",
+          "item": "https://tools.tapetownstudio.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Studio Room Acoustics Workbench",
+          "item": "https://acoustics.tapetownstudio.com/"
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://acoustics.tapetownstudio.com/#howto",
+      "name": "How to calculate rectangular studio room modes, SBIR nulls, and absorber depth",
+      "description": "Analyze axial, tangential, and oblique room modes, check Bolt and Bonello criteria, place speakers in a draggable SBIR floor plan, and model porous absorber performance.",
+      "totalTime": "PT3M",
+      "tool": [
+        {
+          "@type": "HowToTool",
+          "name": "Studio Room Acoustics Workbench (browser-local, zero uploads)"
+        }
+      ],
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Enter room length, width, and ceiling height",
+          "text": "Input interior room dimensions in meters or feet to compute all axial, tangential, and oblique standing-wave modes up to the Schroeder frequency."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Check Bolt ratio and Bonello mode-density diagnostics",
+          "text": "Review whether your room dimensions avoid tightly clustered low-frequency modal pileups and inspect the octave-by-octave Bonello curve."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Drag monitors and listening position on the SBIR plan",
+          "text": "Move the speakers and mix position on the 2D floor and elevation plans to see front-wall, side-wall, floor, and ceiling boundary interference nulls and first-reflection points."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Model porous absorption thickness and air gap",
+          "text": "Adjust mineral-wool or fiberglass panel depth, flow resistivity, and wall air gap using the Miki (1990) impedance model to size bass traps and reflection panels accurately."
         }
       ]
     }
@@ -570,13 +718,22 @@
   <div class="foot-row">
     <span class="foot-label">Free Tools</span>
     <div class="foot-links">
+      <a href="https://tools.tapetownstudio.com/">All Tools Hub</a>
       <a href="https://prep.tapetownstudio.com/">Pre-Flight</a>
       <a href="https://markers.tapetownstudio.com/">Mix Notes to Markers</a>
       <a href="https://credits.tapetownstudio.com/">Release Credits</a>
       <a href="https://phase.tapetownstudio.com/">Phase Lab</a>
-      <a href="https://vinylplanner.tapetownstudio.com/">Vinyl &amp; Cassette Planner</a>
+      <a href="https://vinylplanner.tapetownstudio.com/">Vinyl & Cassette Planner</a>
       <a href="https://recall.tapetownstudio.com/">Recall Sheet</a>
       <a href="https://acoustics.tapetownstudio.com/" aria-current="page">Room Acoustics</a>
+      <a href="https://tempo.tapetownstudio.com/">Tempo Map Extractor</a>
+      <a href="https://archive.tapetownstudio.com/">Session Bag</a>
+      <a href="https://ab.tapetownstudio.com/">A/B Match</a>
+      <a href="https://null.tapetownstudio.com/">Null & Delta Lab</a>
+      <a href="https://patchbay.tapetownstudio.com/">Patchbay Craft</a>
+      <a href="https://loudness.tapetownstudio.com/">Streaming Normalization</a>
+      <a href="https://ir.tapetownstudio.com/">IR Sweep Lab</a>
+      <a href="https://splits.tapetownstudio.com/">Split Sheet Builder</a>
       <a href="https://mcp.tapetownstudio.com/">MCP Server</a>
     </div>
   </div>
