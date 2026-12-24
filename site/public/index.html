@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Studio Room Acoustics Workbench | Tapetown Studio</title>
-<meta name="description" content="Free browser-local studio acoustics calculator for rectangular room modes, Bolt and Bonello checks, SBIR boundary nulls, 3D first-reflection mirror points, and Miki (1990) porous absorber curves.">
+<title>Room Mode Calculator With SBIR and Reflection Points | Tapetown</title>
+<meta name="description" content="Enter your room size and see its room modes, the bass dip from speaker placement, where to hang first reflection panels and how thick they need to be. Free.">
 <link rel="canonical" href="https://acoustics.tapetownstudio.com/">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tapetown Studio">
-<meta property="og:title" content="Studio Room Acoustics Workbench">
-<meta property="og:description" content="Calculate room modes, SBIR nulls, first-reflection mirror points, and mineral-wool absorber curves locally in your browser. Zero uploads, MIT open source.">
+<meta property="og:title" content="Room Mode Calculator With SBIR and Reflection Points | Tapetown">
+<meta property="og:description" content="Enter your room size and see its room modes, the bass dip from speaker placement, where to hang first reflection panels and how thick they need to be. Free.">
 <meta property="og:url" content="https://acoustics.tapetownstudio.com/">
 <meta property="og:image" content="https://acoustics.tapetownstudio.com/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -19,8 +19,8 @@
 <meta property="og:image:alt" content="Room Acoustics Workbench - Tapetown Studio free browser-local open-source audio tool">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://acoustics.tapetownstudio.com/og-card.png">
-<meta name="twitter:title" content="Studio Room Acoustics Workbench | Tapetown Studio">
-<meta name="twitter:description" content="Browser-local room modes, SBIR nulls, first-reflection panel coordinates, and Miki (1990) porous absorber curves.">
+<meta name="twitter:title" content="Room Mode Calculator With SBIR and Reflection Points | Tapetown">
+<meta name="twitter:description" content="Enter your room size and see its room modes, the bass dip from speaker placement, where to hang first reflection panels and how thick they need to be. Free.">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/hanken-grotesk-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -38,7 +38,7 @@
         "TapeTown"
       ],
       "url": "https://www.tapetownstudio.com/",
-      "logo": "https://static.wixstatic.com/media/e386b1_4312bd4026a142abb2116891d058d692~mv2.png",
+      "logo": "https://acoustics.tapetownstudio.com/logo.png",
       "description": "Independent mixing, mastering, and live recording studio in Denmark with a mix studio in central Aarhus (open and operating), a recording studio on Djursland, and The Reserve at Friland on Djursland inside Mols Bjerge National Park (about 30 minutes from Aarhus, under 10 minutes from Aarhus Airport), opening in 2027.",
       "foundingDate": "2011",
       "address": {
@@ -46,18 +46,6 @@
         "addressLocality": "Aarhus",
         "addressCountry": "DK"
       },
-      "knowsAbout": [
-        "Online mixing",
-        "Online mastering",
-        "Post-punk mixing",
-        "Shoegaze mixing",
-        "Indie rock mixing",
-        "Dream pop mixing",
-        "Slowcore mixing",
-        "Indie folk and Americana mixing",
-        "Live album recording and mixing",
-        "Analog and hybrid audio engineering"
-      ],
       "sameAs": [
         "https://www.youtube.com/@Tapetown",
         "https://www.instagram.com/_tapetown_/",
@@ -123,7 +111,7 @@
         "price": "0",
         "priceCurrency": "USD"
       },
-      "description": "Free browser-local workbench for calculating rectangular room modes, Bolt ratios, Bonello 1/3-octave density, Schroeder transition frequency, SBIR boundary nulls, 3D first-reflection mirror points, and Miki (1990) porous absorber curves.",
+      "description": "Enter your room size and see its room modes, the bass dip from speaker placement, where to hang first reflection panels and how thick they need to be. Free.",
       "featureList": [
         "Axial, tangential, and oblique rectangular room modes up to 300 Hz",
         "Bolt-area room proportion check and Bonello 1/3-octave modal density chart",
@@ -183,50 +171,50 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "What are room modes and why do some bass notes disappear?",
+          "name": "How do I calculate the room modes of my studio?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Room modes are standing waves where sound bounces back and forth between parallel walls, floor, and ceiling and reinforces or cancels itself at specific low frequencies. Where two waves arrive in phase, a bass note booms; where they arrive out of phase, that note drops away at the listening chair."
+            "text": "Divide the speed of sound (about 343 m/s) by twice the distance between two walls. That gives the first mode for that pair, and the rest are 2, 3 and 4 times as high. A room of 5 x 4 x 2.7 metres starts at about 34, 43 and 64 Hz. The calculator adds the modes that involve four or six surfaces."
           }
         },
         {
           "@type": "Question",
-          "name": "What is SBIR and how do I reduce front-wall cancellation?",
+          "name": "Should I use the Bolt ratio or the Bonello criterion?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Speaker-Boundary Interference Response (SBIR) happens when low-frequency sound radiating around a monitor reflects off a nearby wall and combines out of phase with the direct sound at f = c / (4 * d). Placing monitors closer to the front wall pushes the cancellation higher in frequency, where a 100 mm mineral-wool panel with an air gap can actually absorb it."
+            "text": "Check both. Bolt's area tests simple height-width-length ratios to avoid stacked axial fundamentals. Bonello counts how many modes fall in each 1/3-octave band up to 200 Hz so bass density grows smoothly without sudden empty gaps or stacked double modes. Small rooms often sit slightly outside Bolt's area and still perform cleanly once treated and measured."
           }
         },
         {
           "@type": "Question",
-          "name": "Why does an air gap behind a mineral-wool panel increase bass absorption?",
+          "name": "What does the Schroeder frequency tell me?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Porous absorbers convert air-particle velocity into heat. Right against a rigid wall, air velocity is zero and pressure is maximum, so material touching the wall does little work on long wavelengths. Spacing a 100 mm panel 100 mm off the wall puts the fibers closer to the quarter-wavelength velocity peak, roughly doubling absorption around 125 Hz."
+            "text": "The Schroeder frequency marks the handoff between standing-wave room modes below and specular reflections above. Below that number, placement and deep bass trapping matter most; above roughly four times that number, mirror-point first-reflection panels and diffusion govern clarity and stereo imaging."
           }
         },
         {
           "@type": "Question",
-          "name": "Why does thin 25 mm acoustic foam make a small room sound muddy or boxy?",
+          "name": "What gas flow resistivity do Rockwool and Owens Corning 703 have?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "At 25 mm thickness mounted flat to a wall, open-cell foam absorbs high treble above 2,000 Hz while absorbing less than 6% of energy at 250 Hz and below. Killing high-frequency reflections while leaving bass and low-mids untouched exaggerates room mud and boominess."
+            "text": "Roughly 25,000 to 30,000 Pa*s/m2 for 703 and around 10,000 for soft Rockwool batts such as Flexibatts and Safe'n'Sound. RW3 (60 kg/m3) is around 14,000 to 16,000, 705 near 40,000 and light loft wool around 5,000. These are approximate figures; use the manufacturer's data sheet if it lists one."
           }
         },
         {
           "@type": "Question",
-          "name": "How accurate are rectangular room mode calculators in real bedrooms and studios?",
+          "name": "Is the calculation engine open source?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Rectangular rigid-wall math gives a reliable planning baseline for locating problem frequency zones and mirror points, yet real drywall walls, windows, doors, and sloped ceilings flex and leak sub-bass. Always check final speaker placement and bass traps with a calibrated measurement microphone in REW."
+            "text": "Yes. The zero-dependency JavaScript/TypeScript engine @tapetown-audio/room-acoustics is MIT licensed and available on GitHub at github.com/Tapetown-Audio/room-acoustics."
           }
         },
         {
           "@type": "Question",
-          "name": "Does this acoustics calculator send my room dimensions to a server?",
+          "name": "Does this site collect room data or use tracking scripts?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Every modal, SBIR, reflection, and porous absorber calculation runs locally inside your browser with zero uploads, zero accounts, and zero tracking scripts."
+            "text": "No. Everything computes locally inside your browser tab with zero server requests, zero accounts, and zero analytics or tracking cookies."
           }
         }
       ]
@@ -235,15 +223,15 @@
       "@type": "WebPage",
       "@id": "https://acoustics.tapetownstudio.com/#webpage",
       "url": "https://acoustics.tapetownstudio.com/",
-      "name": "Studio Room Acoustics Workbench | Tapetown Studio",
-      "description": "Free browser-local workbench for calculating rectangular room modes, Bolt ratios, Bonello 1/3-octave density, Schroeder transition frequency, SBIR boundary nulls, 3D first-reflection mirror points, and Miki (1990) porous absorber curves.",
+      "name": "Room Mode Calculator With SBIR and Reflection Points | Tapetown",
+      "description": "Enter your room size and see its room modes, the bass dip from speaker placement, where to hang first reflection panels and how thick they need to be. Free.",
       "inLanguage": "en",
       "datePublished": "2026-12-06",
-      "dateModified": "2026-12-13",
+      "dateModified": "2026-12-24",
       "isPartOf": {
         "@type": "CollectionPage",
         "@id": "https://tools.tapetownstudio.com/#collection",
-        "name": "Tapetown Audio Free Open-Source Tools",
+        "name": "Free audio tools for recording, mixing and mastering",
         "url": "https://tools.tapetownstudio.com/"
       },
       "primaryImageOfPage": {
@@ -282,45 +270,6 @@
           "item": "https://acoustics.tapetownstudio.com/"
         }
       ]
-    },
-    {
-      "@type": "HowTo",
-      "@id": "https://acoustics.tapetownstudio.com/#howto",
-      "name": "How to calculate rectangular studio room modes, SBIR nulls, and absorber depth",
-      "description": "Analyze axial, tangential, and oblique room modes, check Bolt and Bonello criteria, place speakers in a draggable SBIR floor plan, and model porous absorber performance.",
-      "totalTime": "PT3M",
-      "tool": [
-        {
-          "@type": "HowToTool",
-          "name": "Studio Room Acoustics Workbench (browser-local, zero uploads)"
-        }
-      ],
-      "step": [
-        {
-          "@type": "HowToStep",
-          "position": 1,
-          "name": "Enter room length, width, and ceiling height",
-          "text": "Input interior room dimensions in meters or feet to compute all axial, tangential, and oblique standing-wave modes up to the Schroeder frequency."
-        },
-        {
-          "@type": "HowToStep",
-          "position": 2,
-          "name": "Check Bolt ratio and Bonello mode-density diagnostics",
-          "text": "Review whether your room dimensions avoid tightly clustered low-frequency modal pileups and inspect the octave-by-octave Bonello curve."
-        },
-        {
-          "@type": "HowToStep",
-          "position": 3,
-          "name": "Drag monitors and listening position on the SBIR plan",
-          "text": "Move the speakers and mix position on the 2D floor and elevation plans to see front-wall, side-wall, floor, and ceiling boundary interference nulls and first-reflection points."
-        },
-        {
-          "@type": "HowToStep",
-          "position": 4,
-          "name": "Model porous absorption thickness and air gap",
-          "text": "Adjust mineral-wool or fiberglass panel depth, flow resistivity, and wall air gap using the Miki (1990) impedance model to size bass traps and reflection panels accurately."
-        }
-      ]
     }
   ]
 }
@@ -350,8 +299,9 @@
 
 <!-- 1. ROOM DIMENSIONS & SUMMARY -->
 <section class="block lead" id="workbench" aria-labelledby="tool-heading">
-  <h1 class="intro" id="tool-heading">Map room modes, speaker boundary nulls, first-reflection panels, and absorber depth.</h1>
-  <p class="sub-intro">Enter your room dimensions, drag the monitors and chair in the room plan, and check how mineral-wool thickness and air gaps handle your actual SBIR nulls. Runs 100% locally in your browser.</p>
+  <h1 class="intro" id="tool-heading">Room mode calculator for home and project studios</h1>
+  <p class="sub-intro">A room mode is a bass note that fits between two walls, and the lowest one is the speed of sound divided by twice the distance: about 34 Hz in a room 5 metres long.</p>
+  <p class="sub-intro">Studio Room Acoustics Workbench works out all of them from your room size, along with the bass dip your speakers make against the wall behind them (SBIR), where first reflection panels go, and how much a panel of a given depth absorbs.</p>
 
   <div class="controls-row" role="group" aria-label="Unit system and room presets">
     <span class="controls-label">units</span>
@@ -638,7 +588,7 @@
   <h2>How small rooms mess with your mixes (and what actually fixes them)</h2>
 
   <h3>1. Room modes: why one bass note shakes the desk and the next one vanishes</h3>
-  <p>Low frequencies have long wavelengths. A 68 Hz note is 5 meters long. When sound travels between two opposite walls spaced 5 meters apart, it bounces back on itself and forms a standing wave. Depending on where your chair sits, some notes double in level while others cancel out completely. If you sit dead center in the room (50% of the length), you sit right in the deepest cancellation dip for the fundamental front-to-back mode. Starting around 38% of the room length avoids both the center null and the rear-wall buildup.</p>
+  <p>Low notes are long. In a room 5 meters long the lowest mode is about 34 Hz: half its wavelength fits exactly between the end walls, and the next one, at about 68 Hz, fits a whole wavelength. Depending on where you sit, some of these notes are much too loud and others almost gone. In the middle of the room you sit in the null of the 34 Hz mode. About 38% of the way from the front wall is a common place to start, then move and listen.</p>
 
   <h3>2. SBIR: why pulling speakers out into the room can hurt your bass</h3>
   <p>Bass wraps around your speaker cabinet in all directions. Sound radiating off the back of the monitor hits the front wall, reflects back toward you, and cancels the direct wave wherever the wall distance equals one quarter of a wavelength (<code>f = c / 4d</code>). Put a monitor 1.0 meter off the front wall and you carve a deep hole around 86 Hz, right where kick drums and bass guitars live, and too low for normal wall panels to catch. Pulling monitors closer to the front wall (for example 25 to 50 cm) pushes that null up into the 170 to 340 Hz range, where a 100 mm mineral-wool panel with an air gap absorbs the reflection before it cancels.</p>
@@ -647,7 +597,7 @@
   <p>Above a few hundred hertz, sound reflects off side walls, the ceiling, and the rear wall like light off a mirror. Reflections arriving within 5 to 15 milliseconds blur stereo imaging and create comb filtering in the midrange. The green markers in the floor plan and side elevation above compute the exact law-of-reflection coordinates for your monitors and chair. To double-check in the physical room, sit in your chair while a friend slides a small mirror along each side wall; wherever you see either monitor's tweeter in the mirror, hang a broadband panel centered on that spot.</p>
 
   <h3>4. Porous absorbers: why thickness and air gaps beat thin foam every time</h3>
-  <p>Mineral wool and rigid fiberglass slow down moving air particles through friction. Right against a solid wall, air pressure is highest, yet air particle velocity drops to zero. Thin 25 mm foam glued straight to drywall only sees air movement at short high-frequency wavelengths above 1,500 Hz, leaving low-mids and bass ringing untouched while making the room sound dull and boxy. Moving a 100 mm Rockwool panel 100 mm away from the wall places the wool closer to the velocity peak of longer wavelengths, roughly doubling absorption at 125 Hz without buying extra insulation. For deep bass traps (200 mm or thicker), lighter fluffy wool around 5,000 Pa*s/m2 works better than ultra-dense boards because low frequencies can actually enter the material instead of bouncing off the face.</p>
+  <p>Mineral wool and rigid fiberglass work by slowing down moving air, and right at a solid wall the air hardly moves. Thin 25 mm foam glued to the wall only does something in the highs, so the room gets dull and the low mids stay. Moving a 100 mm panel 100 mm out from the wall puts it where the air moves more: in the model used here (10,000 Pa*s/m2, sound straight on) absorption at 125 Hz goes from about 0.26 to 0.61. For traps of 200 mm or more, lighter wool around 5,000 Pa*s/m2 does better than dense boards, because the low end gets into it.</p>
 </section>
 
 <!-- 7. FAQ -->
@@ -655,6 +605,10 @@
   <h2 class="label-h">questions</h2>
   <h2>Frequently asked questions</h2>
   <div class="faq-list">
+    <div class="faq-item">
+      <h3 class="faq-q">How do I calculate the room modes of my studio?</h3>
+      <p class="faq-a">Divide the speed of sound (about 343 m/s) by twice the distance between two walls. That gives the first mode for that pair, and the rest are 2, 3 and 4 times as high. A room of 5 x 4 x 2.7 metres starts at about 34, 43 and 64 Hz. The calculator adds the modes that involve four or six surfaces.</p>
+    </div>
     <div class="faq-item">
       <h3 class="faq-q">Should I use the Bolt ratio or the Bonello criterion?</h3>
       <p class="faq-a">Check both. Bolt's area tests simple height-width-length ratios to avoid stacked axial fundamentals. Bonello counts how many modes fall in each 1/3-octave band up to 200 Hz so bass density grows smoothly without sudden empty gaps or stacked double modes. Small rooms often sit slightly outside Bolt's area and still perform cleanly once treated and measured.</p>
@@ -665,7 +619,7 @@
     </div>
     <div class="faq-item">
       <h3 class="faq-q">What gas flow resistivity do Rockwool and Owens Corning 703 have?</h3>
-      <p class="faq-a">Light loft fiberglass or loose mineral wool sits around 5,000 Pa*s/m2 (good for 200 to 400 mm corner traps). Rockwool Flexibatts and Safe'n'Sound sit near 10,000 Pa*s/m2, Rockwool RW3 (60 kg/m3) around 14,000 to 16,000 Pa*s/m2, rigid fiberglass 703 near 25,000 to 30,000 Pa*s/m2, and dense 705 near 40,000 Pa*s/m2.</p>
+      <p class="faq-a">Roughly 25,000 to 30,000 Pa*s/m2 for 703 and around 10,000 for soft Rockwool batts such as Flexibatts and Safe'n'Sound. RW3 (60 kg/m3) is around 14,000 to 16,000, 705 near 40,000 and light loft wool around 5,000. These are approximate figures; use the manufacturer's data sheet if it lists one.</p>
     </div>
     <div class="faq-item">
       <h3 class="faq-q">Is the calculation engine open source?</h3>
@@ -678,84 +632,29 @@
   </div>
 </section>
 
-<section class="block" id="tapetown-studio" aria-labelledby="studio-heading">
-  <div class="routing-box">
-    <h2 class="routing-lead" id="studio-heading">Built by Tapetown Studio. Working on an album mix or master from a home room?</h2>
-    <p class="small">Tapetown Studio mixes and masters post-punk, shoegaze, indie rock, dream pop, slowcore, noise/garage rock, indie folk, Americana, alt-country, indie pop, and live albums remotely for bands in Europe, the UK, the US, Canada, Australia, and Scandinavia. Every project is quoted individually in DKK, EUR, or USD after hearing a rough mix, with no public prices.</p>
-    <div class="routing-grid">
-      <div class="routing-card">
-        <div class="routing-name">Rasmus Bredvig</div>
-        <div class="routing-role">Producer and mixing engineer</div>
-        <p class="small">Hybrid analog mixing for post-punk, shoegaze, indie rock, dream pop, noise/garage rock, and live albums.</p>
-        <div class="routing-links">
-          <a href="https://www.tapetownstudio.com/online-mixing">Online mixing</a>
-          <a href="https://www.tapetownstudio.com/post-punk-mixing">Post-punk</a>
-          <a href="https://www.tapetownstudio.com/shoegaze-mixing">Shoegaze</a>
-          <a href="https://www.tapetownstudio.com/indie-rock-mixing">Indie rock</a>
-          <a href="https://www.tapetownstudio.com/live-recording-mixing">Live albums</a>
-          <a href="https://www.tapetownstudio.com/rasmus-bredvig">Profile</a>
-        </div>
-      </div>
-      <div class="routing-card">
-        <div class="routing-name">Gustav Scheel</div>
-        <div class="routing-role">Mixing and mastering engineer</div>
-        <p class="small">Mixing for indie folk, Americana, alt-country, slowcore, and indie pop, plus dynamic mastering for streaming, vinyl, and cassette.</p>
-        <div class="routing-links">
-          <a href="https://www.tapetownstudio.com/folk-country-mixing">Folk &amp; Americana</a>
-          <a href="https://www.tapetownstudio.com/online-mastering">Online mastering</a>
-          <a href="https://www.tapetownstudio.com/gustav-scheel">Profile</a>
-          <a href="https://www.tapetownstudio.com/contact">Request a quote</a>
-        </div>
-      </div>
-    </div>
-    <p class="small muted">Mastering is handled in-house (Gustav Scheel), and with Emil Thomsen at ET Mastering. Send a rough mix via <a href="https://www.tapetownstudio.com/contact">tapetownstudio.com/contact</a> for a personal quote in DKK, EUR, or USD.</p>
-  </div>
+<section class="block prose" id="related-tools">
+  <h2>Measure and record in the room</h2>
+  <ul class="dash">
+    <li><a href="https://ir.tapetownstudio.com/">IR Sweep Lab</a>: measure how long the room rings, before and after the panels go up.</li>
+    <li><a href="https://phase.tapetownstudio.com/">Phase Lab</a>: check two mics against each other when you record in it.</li>
+    <li><a href="https://ab.tapetownstudio.com/">A/B Match</a>: compare your mix with a reference at the same loudness.</li>
+  </ul>
 </section>
 
+<section class="block" id="tapetown-studio" aria-labelledby="studio-heading">
+  <div class="routing-box">
+    <h2 class="routing-lead" id="studio-heading">Mixing at Tapetown Studio</h2>
+    <p class="small">If the room is in the way of the mix, Tapetown Studio does <a href="https://www.tapetownstudio.com/online-mixing">online mixing</a> for bands in Europe, the UK, the US, Canada and Australia. Rasmus Bredvig is producer and mixing engineer, Gustav Scheel is mixing and mastering engineer. Every Tapetown project is quoted individually after hearing a rough mix.</p>
+    <p class="small">On rooms for recording: <a href="https://www.tapetownstudio.com/post/the-room-as-an-instrument-a-guide-to-acoustics-psychology-and-authentic-sound">the room as an instrument</a>.</p>
+  </div>
+</section>
 </main>
 
 <footer class="site-foot">
   <div class="foot-row">
-    <span class="foot-label">Free Tools</span>
     <div class="foot-links">
-      <a href="https://tools.tapetownstudio.com/">All Tools Hub</a>
-      <a href="https://prep.tapetownstudio.com/">Pre-Flight</a>
-      <a href="https://markers.tapetownstudio.com/">Mix Notes to Markers</a>
-      <a href="https://credits.tapetownstudio.com/">Release Credits</a>
-      <a href="https://phase.tapetownstudio.com/">Phase Lab</a>
-      <a href="https://vinylplanner.tapetownstudio.com/">Vinyl & Cassette Planner</a>
-      <a href="https://recall.tapetownstudio.com/">Recall Sheet</a>
-      <a href="https://acoustics.tapetownstudio.com/" aria-current="page">Room Acoustics</a>
-      <a href="https://tempo.tapetownstudio.com/">Tempo Map Extractor</a>
-      <a href="https://archive.tapetownstudio.com/">Session Bag</a>
-      <a href="https://ab.tapetownstudio.com/">A/B Match</a>
-      <a href="https://null.tapetownstudio.com/">Null & Delta Lab</a>
-      <a href="https://patchbay.tapetownstudio.com/">Patchbay Craft</a>
-      <a href="https://loudness.tapetownstudio.com/">Streaming Normalization</a>
-      <a href="https://ir.tapetownstudio.com/">IR Sweep Lab</a>
-      <a href="https://splits.tapetownstudio.com/">Split Sheet Builder</a>
-      <a href="https://mcp.tapetownstudio.com/">MCP Server</a>
-    </div>
-  </div>
-  <div class="foot-row">
-    <span class="foot-label">Directories &amp; Archive</span>
-    <div class="foot-links">
-      <a href="https://sessions.tapetownstudio.com/">Tapetown Sessions</a>
-      <a href="https://indielabels.tapetownstudio.com/">Indie Labels</a>
-      <a href="https://vinylpressing.tapetownstudio.com/">Vinyl Pressing</a>
-      <a href="https://cassetteduplication.tapetownstudio.com/">Cassette Duplication</a>
-      <a href="https://musicblogs.tapetownstudio.com/">Music Blogs</a>
-    </div>
-  </div>
-  <div class="foot-row">
-    <span class="foot-label">Tapetown Studio</span>
-    <div class="foot-links">
-      <a href="https://www.tapetownstudio.com/">Studio Home</a>
-      <a href="https://www.tapetownstudio.com/online-mixing">Online Mixing</a>
-      <a href="https://www.tapetownstudio.com/online-mastering">Online Mastering</a>
-      <a href="https://www.tapetownstudio.com/contact">Contact</a>
-      <a href="https://thereserve.dk/">The Reserve (2027)</a>
-      <a href="https://github.com/tapetown-audio/room-acoustics">GitHub (MIT)</a>
+      <a href="https://tools.tapetownstudio.com/">All 16 free audio tools</a>
+      <a href="https://github.com/Tapetown-Audio/room-acoustics">Source code on GitHub (MIT)</a>
     </div>
   </div>
   <p>Made by <a href="https://www.tapetownstudio.com/">Tapetown Studio</a>: mix studio in central Aarhus (open and operating), recording studio on Djursland, and <a href="https://thereserve.dk/">The Reserve</a> at Friland on Djursland inside Mols Bjerge National Park (about 30 minutes from Aarhus, under 10 minutes from Aarhus Airport), opening in 2027.</p>

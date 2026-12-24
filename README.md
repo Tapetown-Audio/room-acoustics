@@ -1,5 +1,7 @@
 # room-acoustics (`@tapetown-audio/room-acoustics`)
 
+A room mode is a bass note that fits between two walls, and the lowest one is the speed of sound divided by twice the distance: about 34 Hz in a room 5 metres long. Use it at [acoustics.tapetownstudio.com](https://acoustics.tapetownstudio.com/).
+
 Zero-dependency studio room acoustics engine and browser-local workbench for **`acoustics.tapetownstudio.com`**.
 
 Built by [Tapetown Studio](https://www.tapetownstudio.com/) (Rasmus Bredvig, producer and mixing engineer, and Gustav Scheel, mixing and mastering engineer): mix studio in central Aarhus (open and operating), recording studio on Djursland, and building [The Reserve](https://thereserve.dk/) at Friland on Djursland inside Mols Bjerge National Park (about 30 minutes from Aarhus, under 10 minutes from Aarhus Airport), opening in 2027.
