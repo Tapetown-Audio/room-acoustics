@@ -40,7 +40,7 @@ const analysis = analyzeStudioRoom({
   absorber: {
     thicknessMm: 100,
     airGapMm: 100,
-    flowResistivity: 12000, // Pa*s/m^2 (Rockwool Flexi / RW3 range)
+    flowResistivity: 12000, // Pa*s/m^2 (soft mineral wool batts)
   },
 });
 
