@@ -31,8 +31,9 @@ export const ABSORBER_PRESETS = [
   },
   {
     id: "rockwool-rw3",
-    name: "Rockwool RW3 / 60 kg/m3 mineral wool",
-    flowResistivity: 16000,
+    name: "Rockwool RW3 (60 kg/m3)",
+    // No figure in Rockwool's data sheet; value from https://www.jochenschulz.me/en/blog/rockwool-glasswool-hemp-best-absorber-material
+    flowResistivity: 28000,
     recommendedThicknessMm: 100,
     recommendedAirGapMm: 100,
     note: "Slightly firmer mineral wool suited to 75 to 100 mm broadband first-reflection panels.",
@@ -66,7 +67,7 @@ export const THIN_FOAM_BASELINE = {
 export const ABSORBER_CAVEATS = [
   "Miki (1990) models normal-incidence absorption (sound hitting the panel straight on) for a porous layer over a rigid wall.",
   "Random-incidence (diffuse room) absorption is typically slightly higher at mid frequencies and lower at grazing angles; open-sided frame panels also gain edge diffraction.",
-  "Published gas flow resistivity varies across batches and manufacturers (typically 8,000 to 18,000 Pa*s/m2 for standard 45 to 60 kg/m3 mineral wool).",
+  "Published gas flow resistivity varies across batches and manufacturers (roughly 10,000 to 28,000 Pa*s/m2 for 40 to 60 kg/m3 mineral wool).",
 ];
 
 // Minimal inline complex arithmetic helpers (zero dependencies)

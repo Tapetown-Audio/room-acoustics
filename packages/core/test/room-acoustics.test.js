@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 
 import {
   speedOfSoundFromTemperature,
@@ -328,4 +329,13 @@ test("Unified room analysis and Markdown/JSON report exporters work in metric an
   assert.equal(parsed.tool, "@tapetown-audio/room-acoustics");
   assert.equal(parsed.summary.inBoltArea, true);
   assert.equal(parsed.summary.bonelloPassed, true);
+});
+
+test("Absorber preset buttons on the page match the presets in the library", () => {
+  const html = readFileSync(new URL("../../../site/public/index.html", import.meta.url), "utf8");
+  const onPage = [...html.matchAll(/abs-preset-btn" data-sigma="(\d+)" data-thick="(\d+)" data-gap="(\d+)"/g)]
+    .map((m) => m.slice(1).map(Number));
+  const inCore = ABSORBER_PRESETS.map((p) => [p.flowResistivity, p.recommendedThicknessMm, p.recommendedAirGapMm]);
+  assert.deepEqual(onPage, inCore);
+  assert.equal(ABSORBER_PRESETS.find((p) => p.id === "rockwool-rw3").flowResistivity, 28000);
 });
